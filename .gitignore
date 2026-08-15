@@ -1,0 +1,19 @@
+# Secrets and credentials
+*.pem
+*.key
+.env
+.env.*
+*_resources.env
+credentials
+credentials.*
+.aws/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary output
+*.tmp
+*.log
