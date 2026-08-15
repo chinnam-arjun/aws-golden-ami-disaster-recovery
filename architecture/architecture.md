@@ -1,83 +1,61 @@
 # Architecture
 
-## Logical architecture
+This directory contains the high-level architecture of the AWS Golden AMI
+Pipeline and Disaster Recovery project.
+
+## Architecture Overview
+
+The architecture demonstrates a repeatable EC2 deployment and recovery
+workflow built around:
+
+- EC2
+- Golden AMI
+- Launch Template
+- EBS
+- EBS Snapshots
+- Manual snapshot-based backup
+- Disaster recovery validation
+
+The design separates the **compute recovery artifact** from **persistent
+application data**.
+
+The Golden AMI provides a reusable baseline for compute instances, while
+persistent data is stored on a dedicated EBS volume and protected through
+snapshots.
+
+## Architecture Diagram
+
+![AWS Golden AMI Pipeline Architecture](./golden-ami-architecture.png)
+
+## Workflow
 
 ```text
-                         ┌───────────────────────┐
-                         │   Ubuntu 24.04 EC2    │
-                         │   Day 1 baseline      │
-                         │   Nginx + IMDSv2      │
-                         └───────────┬───────────┘
-                                     │
-                              Create Image
-                                     │
-                                     ▼
-                         ┌───────────────────────┐
-                         │      Golden AMI       │
-                         │  Reusable compute     │
-                         │       baseline        │
-                         └───────────┬───────────┘
-                                     │
-                         ┌───────────┴───────────┐
-                         │                       │
-                         ▼                       ▼
-              ┌──────────────────┐    ┌──────────────────┐
-              │ Launch Template  │    │ Disaster Recovery│
-              │ AMI + SG +       │    │ replacement EC2  │
-              │ User Data +      │    │ from Golden AMI  │
-              │ IMDSv2           │    └────────┬─────────┘
-              └────────┬─────────┘             │
-                       │                       │
-                       ▼                       │
-                Repeatable EC2                │
-                       │                       │
-                       ▼                       │
-                ┌───────────────┐              │
-                │ gp3 EBS Volume│──────────────┘
-                │ /data         │
-                └───────┬───────┘
-                        │
-                    Snapshot
-                        │
-                        ▼
-                ┌─────────────────┐
-                │ EBS Snapshot    │
-                │ Latest 3 kept   │
-                └────────┬────────┘
-                         │
-                         ▼
-                Restore new gp3
-                         │
-                         ▼
-                 Attach + Mount
-                         │
-                         ▼
-                 Verify data
-```
-
-## Responsibility of each artifact
-
-| Artifact | Responsibility |
-|---|---|
-| EC2 | Runtime compute |
-| Golden AMI | Reusable OS/application baseline |
-| Launch Template | Repeatable EC2 launch configuration |
-| User Data | Boot-time configuration |
-| EBS gp3 | Persistent application data |
-| EBS Snapshot | Point-in-time data recovery |
-| Bash/AWS CLI | Automation and orchestration |
-| SSM / SSH | Recovery verification access |
-
-## Design principle
-
-The project intentionally separates **reproducible infrastructure state** from **mutable data**.
-
-```text
-Golden AMI
-    └── "How the server should look"
-
-EBS Snapshot
-    └── "What persistent data existed at backup time"
-```
-
-That separation is what allows the compute instance to be discarded and rebuilt without treating the server itself as the source of truth.
+Baseline EC2
+     │
+     ├── Ubuntu 24.04
+     ├── Nginx
+     ├── IMDSv2
+     └── Baseline configuration
+             │
+             ▼
+        Golden AMI
+             │
+             ▼
+      Launch Template
+             │
+             ▼
+      New EC2 Instance
+             │
+             ├───────────────┐
+             │               │
+             ▼               ▼
+      Root EBS Volume   Persistent EBS
+                              │
+                              ▼
+                       EBS Snapshot
+                              │
+                              ▼
+                    Disaster Recovery
+                              │
+                              ▼
+                       Recovery Volume
