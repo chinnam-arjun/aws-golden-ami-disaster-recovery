@@ -128,22 +128,22 @@ The architecture separates immutable server configuration from persistent applic
 
 ## ☁️ AWS Services & Technologies
 
-| Technology | Purpose |
-|---|---|
-| Amazon EC2 | Compute infrastructure |
-| Amazon AMI | Reusable server image |
-| Launch Template | Repeatable EC2 deployment |
-| Amazon EBS | Persistent block storage |
-| EBS Snapshots | Data backup and recovery |
-| AWS IAM | Access control and permissions |
-| AWS Systems Manager | Instance management / SSM access |
-| AWS DLM | Snapshot lifecycle management where available |
-| Amazon S3 | AWS infrastructure/service integration |
-| CloudWatch | AWS monitoring concepts |
-| Ubuntu 24.04 | Server operating system |
-| Nginx | Web server used for baseline validation |
-| AWS CLI | Infrastructure provisioning and management |
-| Bash | Automation and operational scripts |
+| Technology          | Purpose                                       |
+| ------------------- | --------------------------------------------- |
+| Amazon EC2          | Compute infrastructure                        |
+| Amazon AMI          | Reusable server image                         |
+| Launch Template     | Repeatable EC2 deployment                     |
+| Amazon EBS          | Persistent block storage                      |
+| EBS Snapshots       | Data backup and recovery                      |
+| AWS IAM             | Access control and permissions                |
+| AWS Systems Manager | Instance management / SSM access              |
+| AWS DLM             | Snapshot lifecycle management where available |
+| Amazon S3           | AWS infrastructure/service integration        |
+| CloudWatch          | AWS monitoring concepts                       |
+| Ubuntu 24.04        | Server operating system                       |
+| Nginx               | Web server used for baseline validation       |
+| AWS CLI             | Infrastructure provisioning and management    |
+| Bash                | Automation and operational scripts            |
 
 ## 🔥 Why Golden AMI?
 
@@ -224,15 +224,15 @@ This separation is important for disaster recovery because rebuilding compute in
 
 The project was implemented as a structured 7-day workflow.
 
-| Day | Focus | Outcome |
-|---|---|---|
-| Day 1 | EC2 Foundation | Ubuntu EC2 baseline established |
-| Day 2 | Golden AMI | Reusable server image created |
-| Day 3 | Launch Template | Repeatable EC2 deployment configured |
-| Day 4 | EBS Storage | Persistent gp3 storage configured |
-| Day 5 | Snapshot Lifecycle | Snapshot backup and retention workflow implemented |
-| Day 6 | Disaster Recovery | Failure simulation and recovery performed |
-| Day 7 | Validation & Cleanup | Recovery validated and resources cleaned up |
+| Day   | Focus                | Outcome                                            |
+| ----- | -------------------- | -------------------------------------------------- |
+| Day 1 | EC2 Foundation       | Ubuntu EC2 baseline established                    |
+| Day 2 | Golden AMI           | Reusable server image created                      |
+| Day 3 | Launch Template      | Repeatable EC2 deployment configured               |
+| Day 4 | EBS Storage          | Persistent gp3 storage configured                  |
+| Day 5 | Snapshot Lifecycle   | Snapshot backup and retention workflow implemented |
+| Day 6 | Disaster Recovery    | Failure simulation and recovery performed          |
+| Day 7 | Validation & Cleanup | Recovery validated and resources cleaned up        |
 
 Detailed implementation notes are available here:
 
@@ -518,22 +518,22 @@ Future
 
 ## 📊 Project at a Glance
 
-| Category | Details |
-|---|---|
-| Duration | 7 Days |
-| Cloud Provider | AWS |
-| Compute | Amazon EC2 |
-| Operating System | Ubuntu 24.04 |
-| Web Server | Nginx |
-| Image Strategy | Golden AMI |
-| Metadata Security | IMDSv2 |
-| Deployment | EC2 Launch Template |
-| Persistent Storage | EBS gp3 |
-| Backup | EBS Snapshots |
-| Recovery | Golden AMI + EBS Restoration |
-| Automation | AWS CLI + Bash |
-| Measured RTO | 5m 35s |
-| Environment | AWS Academy |
+| Category           | Details                      |
+| ------------------ | ---------------------------- |
+| Duration           | 7 Days                       |
+| Cloud Provider     | AWS                          |
+| Compute            | Amazon EC2                   |
+| Operating System   | Ubuntu 24.04                 |
+| Web Server         | Nginx                        |
+| Image Strategy     | Golden AMI                   |
+| Metadata Security  | IMDSv2                       |
+| Deployment         | EC2 Launch Template          |
+| Persistent Storage | EBS gp3                      |
+| Backup             | EBS Snapshots                |
+| Recovery           | Golden AMI + EBS Restoration |
+| Automation         | AWS CLI + Bash               |
+| Measured RTO       | 5m 35s                       |
+| Environment        | AWS Academy                  |
 
 ## 👨‍💻 Author
 
@@ -549,10 +549,4 @@ Interested in:
 - AI/LLM Applications
 - Infrastructure Automation
 
-## ⭐ Project
-
-If you found this project useful, consider giving the repository a ⭐.
-
-Portfolio: [YOUR_PORTFOLIO_URL](YOUR_PORTFOLIO_URL)
-
-GitHub: [YOUR_GITHUB_URL](YOUR_GITHUB_URL)
+---
